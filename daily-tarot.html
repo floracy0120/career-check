@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d4f63">
+  <meta name="description" content="芙蘿拉的每日塔羅，許下一個今天想被提醒的願望，抽一張沒有逆位、只給你正向提醒的今日牌卡。">
+  <title>芙蘿拉的每日塔羅</title>
+  <style>
+    :root {
+      --bg: #fbf6f1;
+      --paper: #fffaf6;
+      --ink: #352831;
+      --muted: #75616d;
+      --rose: #b56f84;
+      --rose-deep: #7d4f63;
+      --plum: #4b263f;
+      --gold: #d8ad65;
+      --line: rgba(75, 38, 63, 0.14);
+      --shadow: 0 20px 55px rgba(75, 38, 63, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(216, 173, 101, 0.18), transparent 26rem),
+        linear-gradient(180deg, #fffaf7 0%, var(--bg) 48%, #f2e8e8 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 18px 18px 36px;
+    }
+
+    .brand-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 158px;
+      border-radius: 0 0 24px 24px;
+      margin: -18px -18px 24px;
+      background: var(--plum);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.62;
+    }
+
+    .brand-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(53, 40, 49, 0.18), rgba(75, 38, 63, 0.72));
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 158px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 20px;
+      color: #fffaf6;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      letter-spacing: 0;
+      opacity: 0.86;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 9vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      margin: 10px 0 0;
+      max-width: 30rem;
+      font-size: 1rem;
+      color: rgba(255, 250, 246, 0.9);
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 250, 246, 0.88);
+      box-shadow: 0 12px 28px rgba(75, 38, 63, 0.08);
+    }
+
+    .wish-panel {
+      padding: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .wish-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(75, 38, 63, 0.24);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(181, 111, 132, 0.18);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      color: #fffaf6;
+      background: linear-gradient(135deg, var(--plum), var(--rose-deep));
+      box-shadow: 0 12px 24px rgba(75, 38, 63, 0.22);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(75, 38, 63, 0.26);
+    }
+
+    .btn.secondary {
+      color: var(--plum);
+      background: #fff;
+      border: 1px solid rgba(75, 38, 63, 0.18);
+      box-shadow: none;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      gap: 18px;
+      padding: 28px 0 22px;
+    }
+
+    .card-button {
+      width: min(64vw, 250px);
+      aspect-ratio: 3 / 4.8;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      perspective: 1200px;
+      background: transparent;
+    }
+
+    .tarot-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 700ms cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .card-button.is-flipped .tarot-card {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      backface-visibility: hidden;
+      border: 1px solid rgba(216, 173, 101, 0.62);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .back {
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 250, 246, 0.14), transparent 44%),
+        linear-gradient(160deg, var(--plum), var(--rose-deep));
+    }
+
+    .back-pattern {
+      display: grid;
+      place-items: center;
+      width: calc(100% - 30px);
+      height: calc(100% - 30px);
+      border: 1px solid rgba(255, 250, 246, 0.45);
+      border-radius: 8px;
+      color: #fffaf6;
+      text-align: center;
+    }
+
+    .back-symbol {
+      display: block;
+      font-size: clamp(2.7rem, 14vw, 4.4rem);
+      line-height: 1;
+    }
+
+    .back-text {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      opacity: 0.88;
+    }
+
+    .front {
+      transform: rotateY(180deg);
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(216, 173, 101, 0.16), transparent 45%),
+        var(--paper);
+      text-align: center;
+    }
+
+    .arcana-mark {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: clamp(2.2rem, 13vw, 4.2rem);
+      line-height: 1;
+    }
+
+    .card-name {
+      margin: 0;
+      color: var(--plum);
+      font-size: clamp(1.3rem, 6vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .card-keyword {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hint {
+      margin: 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .result {
+      display: none;
+      padding: 18px;
+    }
+
+    .result.is-visible {
+      display: block;
+      animation: rise 360ms ease both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result h2 {
+      margin: 0 0 8px;
+      color: var(--plum);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .wish-display {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .reading-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .reading-item {
+      padding: 14px;
+      border-left: 4px solid var(--rose);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .reading-item h3 {
+      margin: 0 0 4px;
+      color: var(--rose-deep);
+      font-size: 0.95rem;
+    }
+
+    .reading-item p {
+      margin: 0;
+    }
+
+    .footer-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      display: none;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #fffaf6;
+      background: rgba(75, 38, 63, 0.94);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.is-visible {
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding-top: 28px;
+      }
+
+      .brand-visual {
+        margin: 0 0 28px;
+        border-radius: 8px;
+      }
+
+      .hero-copy {
+        min-height: 210px;
+        padding: 34px;
+      }
+
+      .wish-row {
+        grid-template-columns: 1fr auto;
+      }
+
+      .wish-row .btn {
+        min-width: 148px;
+      }
+
+      .actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .reading-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="brand-visual" aria-label="芙蘿拉每日塔羅">
+      <img src="LINE_封面圖_1080x360.png" alt="">
+      <div class="hero-copy">
+        <p class="eyebrow">心世界芙蘿拉</p>
+        <h1>每日塔羅</h1>
+        <p class="subhead">先在心裡想一件今天想被提醒的事。芙蘿拉的塔羅沒有逆位，只給你一個更溫柔前進的角度。</p>
+      </div>
+    </section>
+
+    <section class="panel wish-panel" aria-labelledby="wish-title">
+      <label id="wish-title" for="wishInput">今天，我想為自己許下</label>
+      <div class="wish-row">
+        <input id="wishInput" type="text" maxlength="42" placeholder="例如：今天工作上我需要注意什麼？">
+        <button class="btn" id="drawButton" type="button">開始抽牌</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-live="polite">
+      <button class="card-button" id="cardButton" type="button" aria-label="翻開今日塔羅牌" disabled>
+        <span class="tarot-card">
+          <span class="face back">
+            <span class="back-pattern">
+              <span>
+                <span class="back-symbol">✦</span>
+                <span class="back-text">許願後輕觸翻牌</span>
+              </span>
+            </span>
+          </span>
+          <span class="face front">
+            <span>
+              <span class="arcana-mark" id="cardSymbol">✦</span>
+              <strong class="card-name" id="cardName">今日之牌</strong>
+              <span class="card-keyword" id="cardKeyword">等待你的提醒</span>
+            </span>
+          </span>
+        </span>
+      </button>
+      <p class="hint" id="hintText">寫下願望後，讓今天的牌來找你。</p>
+    </section>
+
+    <section class="panel result" id="resultPanel" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">今天的提醒</h2>
+      <p class="wish-display" id="wishDisplay"></p>
+      <div class="reading-grid">
+        <article class="reading-item">
+          <h3>今天的狀況</h3>
+          <p id="situationText"></p>
+        </article>
+        <article class="reading-item">
+          <h3>今天的禮物</h3>
+          <p id="giftText"></p>
+        </article>
+        <article class="reading-item">
+          <h3>行動建議</h3>
+          <p id="actionText"></p>
+        </article>
+        <article class="reading-item">
+          <h3>今日肯定語</h3>
+          <p id="affirmationText"></p>
+        </article>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="resetButton" type="button">重新許願</button>
+        <button class="btn" id="shareButton" type="button">分享今日提醒</button>
+      </div>
+      <p class="footer-note">這是一張給今天的溫柔提醒。若你正在做重要決定，也可以回到 LINE 找芙蘿拉聊聊。</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cards = [
+      {
+        name: "愚者",
+        symbol: "0",
+        keyword: "新的開始",
+        situation: "今天適合用比較輕盈的方式看待眼前的事。你不一定要全部準備好，才有資格往前一步。",
+        gift: "你正在重新找回好奇心，也更願意相信生命會在路上補給你需要的資源。",
+        action: "選一件小事先開始，讓行動帶你穿過想太多的霧。",
+        affirmation: "我允許自己從一小步開始。"
+      },
+      {
+        name: "魔術師",
+        symbol: "I",
+        keyword: "資源與創造",
+        situation: "今天你手上其實有不少工具，只是需要把它們重新整理成可執行的順序。",
+        gift: "你有把想法變成現實的能力，尤其當你願意清楚說出自己的需求。",
+        action: "把今天最重要的一件事寫下來，先完成第一個可見成果。",
+        affirmation: "我相信自己能把資源整合成答案。"
+      },
+      {
+        name: "女祭司",
+        symbol: "II",
+        keyword: "直覺與安靜",
+        situation: "今天不需要急著證明什麼。答案可能藏在你第一時間的感覺裡。",
+        gift: "你的敏銳正在保護你，讓你看見表面話語之外真正重要的訊號。",
+        action: "留一段安靜時間，問自己：我其實已經知道什麼？",
+        affirmation: "我信任心裡安靜而清楚的聲音。"
+      },
+      {
+        name: "皇后",
+        symbol: "III",
+        keyword: "滋養與豐盛",
+        situation: "今天的你需要被好好照顧，也適合把溫柔放回自己的節奏裡。",
+        gift: "當你願意滋養自己，你給出的創意與陪伴也會更自然地流動。",
+        action: "安排一個讓身體舒服的小儀式，先讓自己回到穩定。",
+        affirmation: "我值得被照顧，也值得慢慢盛開。"
+      },
+      {
+        name: "皇帝",
+        symbol: "IV",
+        keyword: "界線與秩序",
+        situation: "今天適合把事情說清楚、排好優先順序，讓模糊的壓力回到可管理的範圍。",
+        gift: "你正在建立更成熟的界線，這會讓你的溫柔更有力量。",
+        action: "列出今天三件事的先後順序，先守住最重要的那一件。",
+        affirmation: "我可以穩定，也可以清楚。"
+      },
+      {
+        name: "教皇",
+        symbol: "V",
+        keyword: "智慧與支持",
+        situation: "今天你不必一個人硬撐。向有經驗的人請教，會讓事情少走很多彎路。",
+        gift: "你正在被某種更大的經驗托住，傳承、方法和支持都在靠近。",
+        action: "找一個值得信任的人，問一個具體問題。",
+        affirmation: "我願意接受支持，也願意讓智慧帶路。"
+      },
+      {
+        name: "戀人",
+        symbol: "VI",
+        keyword: "選擇與連結",
+        situation: "今天的重點是選擇。你越誠實面對心裡的答案，關係與合作越能回到清楚。",
+        gift: "你有能力做出更貼近自己的決定，不只是迎合外界期待。",
+        action: "在答應之前，先問自己：這個選擇有沒有讓我更靠近真實的自己？",
+        affirmation: "我選擇尊重自己的心，也尊重眼前的關係。"
+      },
+      {
+        name: "戰車",
+        symbol: "VII",
+        keyword: "前進與掌舵",
+        situation: "今天很適合推進卡住的事。你不需要等到完全沒有阻力，才開始移動。",
+        gift: "你的意志力正在回來，能把分散的能量重新收束成方向。",
+        action: "設定一個今天下班前可以完成的明確終點，專心抵達它。",
+        affirmation: "我握回方向盤，穩穩往前。"
+      },
+      {
+        name: "力量",
+        symbol: "VIII",
+        keyword: "溫柔的勇氣",
+        situation: "今天需要的不是硬碰硬，而是用穩定、耐心和清楚來面對挑戰。",
+        gift: "你會發現真正的力量，不是壓過別人，而是不讓自己被情緒帶走。",
+        action: "遇到壓力時先慢三秒，再選擇你想成為的回應方式。",
+        affirmation: "我的溫柔本身就是力量。"
+      },
+      {
+        name: "隱者",
+        symbol: "IX",
+        keyword: "沉澱與答案",
+        situation: "今天適合暫時離開噪音，讓自己有空間聽見真正的需求。",
+        gift: "你正在累積一種更深的明白，不再只被外界速度牽著走。",
+        action: "把手機放遠十分鐘，寫下此刻最需要被照顧的事。",
+        affirmation: "我在安靜裡找回自己的光。"
+      },
+      {
+        name: "命運之輪",
+        symbol: "X",
+        keyword: "轉機與流動",
+        situation: "今天可能有些變動，但它不一定是阻礙，也可能是把你推向新位置的轉機。",
+        gift: "你正在學會跟變化合作，而不是只把變化當成麻煩。",
+        action: "把計畫留一點彈性，觀察變動裡出現的新機會。",
+        affirmation: "我願意在流動中看見新的可能。"
+      },
+      {
+        name: "正義",
+        symbol: "XI",
+        keyword: "清楚與平衡",
+        situation: "今天適合回到事實，把情緒、猜測和責任分開來看。",
+        gift: "你會更清楚哪些是你的功課，哪些不需要由你全部承擔。",
+        action: "做決定前，先列出三個事實，再列出你的感受。",
+        affirmation: "我用清楚照顧自己，也用公平面對世界。"
+      },
+      {
+        name: "吊人",
+        symbol: "XII",
+        keyword: "換位與等待",
+        situation: "今天若事情推不動，也許不是失敗，而是邀請你換一個角度看。",
+        gift: "暫停會帶來新的視野，讓你看見之前忽略的細節。",
+        action: "不要急著下結論，試著問：如果我晚一點再看，會不會有不同答案？",
+        affirmation: "我允許暫停成為智慧的一部分。"
+      },
+      {
+        name: "死神",
+        symbol: "XIII",
+        keyword: "整理與更新",
+        situation: "今天適合告別一個不再適合你的模式，讓新的空間長出來。",
+        gift: "你正在變得更輕，因為你開始願意放下不必再背的東西。",
+        action: "清掉一個讓你反覆耗能的待辦、物品或承諾。",
+        affirmation: "我放下舊的重量，迎接新的自己。"
+      },
+      {
+        name: "節制",
+        symbol: "XIV",
+        keyword: "調和與節奏",
+        situation: "今天不用走極端。你可以在速度與休息、付出與保留之間找到新的比例。",
+        gift: "平衡不是妥協，而是讓你能走得更久的智慧。",
+        action: "把今天的行程調成七分滿，留三分給呼吸和變化。",
+        affirmation: "我用剛剛好的節奏，照顧今天的自己。"
+      },
+      {
+        name: "惡魔",
+        symbol: "XV",
+        keyword: "看見束縛",
+        situation: "今天你可能會看見某個讓自己卡住的習慣。看見它，就是鬆動的開始。",
+        gift: "你正在拿回選擇權，不再自動被恐懼、討好或焦慮牽著走。",
+        action: "辨認一個今天最想討好的瞬間，改用更誠實的句子回應。",
+        affirmation: "我看見束縛，也看見自己可以選擇。"
+      },
+      {
+        name: "高塔",
+        symbol: "XVI",
+        keyword: "釋放與重建",
+        situation: "今天若有意外打亂計畫，它可能是在幫你移開不穩的結構。",
+        gift: "你不需要維持所有舊樣子。真正適合你的，會在重建後更穩。",
+        action: "先處理最核心的問題，不急著把所有表面都修漂亮。",
+        affirmation: "我有能力在變動後重新站穩。"
+      },
+      {
+        name: "星星",
+        symbol: "XVII",
+        keyword: "希望與修復",
+        situation: "今天的你正在慢慢恢復相信自己的能力。即使還沒完全明朗，光已經回來一點。",
+        gift: "你會收到一種溫柔的提醒：不用急著完整，你正在復原。",
+        action: "做一件讓自己重新有希望的小事，哪怕只是整理桌面或喝一杯水。",
+        affirmation: "我允許自己慢慢來，也相信光會回來。"
+      },
+      {
+        name: "月亮",
+        symbol: "XVIII",
+        keyword: "感受與夢境",
+        situation: "今天情緒可能比較敏銳。先不要急著否定它，情緒正在告訴你一些重要訊息。",
+        gift: "你有能力穿過不安，看見自己真正害怕與真正渴望的事。",
+        action: "把感受寫下來，但先不要把它當成唯一事實。",
+        affirmation: "我溫柔接住情緒，也讓真相慢慢浮現。"
+      },
+      {
+        name: "太陽",
+        symbol: "XIX",
+        keyword: "明亮與展現",
+        situation: "今天適合讓自己被看見。你的真誠與熱度會帶來好的連結。",
+        gift: "你正在恢復一種單純的生命力，能把事情照亮，也把人帶近。",
+        action: "主動表達一個想法，或給自己一個小小的肯定。",
+        affirmation: "我允許自己發光，也享受被看見。"
+      },
+      {
+        name: "審判",
+        symbol: "XX",
+        keyword: "召喚與醒來",
+        situation: "今天你可能會意識到：有些答案其實已經在心裡喊你很久了。",
+        gift: "你正在從舊角色裡醒來，更靠近真正想活出的版本。",
+        action: "回應一個你拖了很久的小召喚，傳訊息、報名、整理資料都可以。",
+        affirmation: "我聽見內在的召喚，並願意回應它。"
+      },
+      {
+        name: "世界",
+        symbol: "XXI",
+        keyword: "完成與整合",
+        situation: "今天適合看見自己已經走過的路。你不是原地踏步，你正在完成一個階段。",
+        gift: "你能把過去的經驗整合成力量，帶著更完整的自己往下一站去。",
+        action: "為最近完成的一件事做個小收尾，並好好承認自己的努力。",
+        affirmation: "我完整地走到這裡，也準備迎向下一段。"
+      }
+    ];
+
+    const wishInput = document.querySelector("#wishInput");
+    const drawButton = document.querySelector("#drawButton");
+    const cardButton = document.querySelector("#cardButton");
+    const hintText = document.querySelector("#hintText");
+    const resultPanel = document.querySelector("#resultPanel");
+    const resetButton = document.querySelector("#resetButton");
+    const shareButton = document.querySelector("#shareButton");
+    const toast = document.querySelector("#toast");
+
+    let selectedCard = null;
+    let currentWish = "";
+
+    function pickCard() {
+      const seed = `${new Date().toLocaleDateString("zh-TW")}-${wishInput.value.trim()}-${Math.random()}`;
+      let hash = 0;
+      for (let i = 0; i < seed.length; i += 1) {
+        hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+        hash |= 0;
+      }
+      return cards[Math.abs(hash) % cards.length];
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    }
+
+    function setCardFace(card) {
+      document.querySelector("#cardSymbol").textContent = card.symbol;
+      document.querySelector("#cardName").textContent = card.name;
+      document.querySelector("#cardKeyword").textContent = card.keyword;
+    }
+
+    function showReading(card) {
+      document.querySelector("#resultTitle").textContent = `你今天抽到：${card.name}`;
+      document.querySelector("#wishDisplay").textContent = currentWish
+        ? `你的願望：${currentWish}`
+        : "你的願望：讓今天的牌給我一個剛剛好的提醒。";
+      document.querySelector("#situationText").textContent = card.situation;
+      document.querySelector("#giftText").textContent = card.gift;
+      document.querySelector("#actionText").textContent = card.action;
+      document.querySelector("#affirmationText").textContent = card.affirmation;
+      resultPanel.classList.add("is-visible");
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetReading() {
+      selectedCard = null;
+      currentWish = "";
+      cardButton.classList.remove("is-flipped");
+      cardButton.disabled = true;
+      resultPanel.classList.remove("is-visible");
+      hintText.textContent = "寫下願望後，讓今天的牌來找你。";
+      wishInput.value = "";
+      wishInput.focus();
+    }
+
+    drawButton.addEventListener("click", () => {
+      currentWish = wishInput.value.trim();
+      selectedCard = pickCard();
+      setCardFace(selectedCard);
+      cardButton.classList.remove("is-flipped");
+      cardButton.disabled = false;
+      resultPanel.classList.remove("is-visible");
+      hintText.textContent = "牌已經選好。輕觸牌面，翻開今天的提醒。";
+      cardButton.focus();
+    });
+
+    cardButton.addEventListener("click", () => {
+      if (!selectedCard) return;
+      cardButton.classList.add("is-flipped");
+      hintText.textContent = "這張牌，是今天給你的溫柔提示。";
+      window.setTimeout(() => showReading(selectedCard), 560);
+    });
+
+    resetButton.addEventListener("click", resetReading);
+
+    shareButton.addEventListener("click", async () => {
+      if (!selectedCard) return;
+      const shareText = `我今天在芙蘿拉的每日塔羅抽到「${selectedCard.name}」：${selectedCard.affirmation}`;
+      const shareData = {
+        title: "芙蘿拉的每日塔羅",
+        text: shareText,
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(`${shareText}\n${window.location.href}`);
+        showToast("已複製今日提醒，可以貼到 LINE 分享。");
+      } catch (error) {
+        showToast("可以截圖保存今天的提醒。");
+      }
+    });
+  </script>
+</body>
+</html>
