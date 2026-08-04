@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="15分鐘，跟著四個步驟把工作的猶豫感變成看得見的答案。芙蘿拉的職涯市場健檢法。">
+<title>職涯市場健檢法｜心世界芙蘿拉</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+  .cmc-root {
+    --cream: #E2D2C8;
+    --cream-light: #F3EBE6;
+    --plum-dark: #482A41;
+    --plum-deep: #572E54;
+    --rose-smoke: #CEB2BD;
+    --grey-purple: #8E7692;
+    --ink: #3A2A38;
+    --white: #FFFFFF;
+
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--cream-light) 0%, var(--cream) 100%);
+    min-height: 100%;
+    padding: 32px 20px 60px;
+    box-sizing: border-box;
+  }
+  .cmc-root * { box-sizing: border-box; }
+
+  .cmc-wrap { max-width: 640px; margin: 0 auto; }
+
+  .cmc-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--grey-purple);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .cmc-h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    line-height: 1.4;
+    margin: 0 0 14px;
+  }
+  .cmc-lede {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .cmc-quote {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    color: var(--plum-deep);
+    border-left: 3px solid var(--rose-smoke);
+    padding: 4px 0 4px 16px;
+    margin: 22px 0;
+    line-height: 1.9;
+  }
+
+  /* ---- 路徑進度條 ---- */
+  .cmc-path { margin: 30px 0 8px; }
+  .cmc-path svg { width: 100%; height: 60px; display: block; }
+  .cmc-path-label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .cmc-path-label span {
+    font-size: 12px;
+    color: var(--grey-purple);
+    width: 25%;
+    text-align: center;
+  }
+  .cmc-path-label span.active { color: var(--plum-dark); font-weight: 700; }
+
+  /* ---- 卡片 ---- */
+  .cmc-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px 26px;
+    margin-top: 24px;
+    box-shadow: 0 10px 30px rgba(72, 42, 65, 0.08);
+  }
+  .cmc-step-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    background: var(--plum-deep);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .cmc-step-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    margin: 0 0 6px;
+  }
+  .cmc-step-desc {
+    font-size: 14px;
+    color: var(--grey-purple);
+    line-height: 1.8;
+    margin: 0 0 22px;
+  }
+
+  .cmc-field { margin-bottom: 18px; }
+  .cmc-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--plum-dark);
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .cmc-field textarea, .cmc-field input[type="text"] {
+    width: 100%;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--cream-light);
+    border: 1px solid rgba(142, 118, 146, 0.25);
+    border-radius: 10px;
+    padding: 12px 14px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  .cmc-field textarea:focus, .cmc-field input[type="text"]:focus {
+    outline: 2px solid var(--rose-smoke);
+    outline-offset: 1px;
+  }
+  .cmc-field textarea { min-height: 64px; }
+
+  .cmc-job-card {
+    border: 1px solid rgba(142, 118, 146, 0.25);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: var(--cream-light);
+  }
+  .cmc-job-card .cmc-job-num {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    color: var(--plum-deep);
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .cmc-add-btn {
+    width: 100%;
+    background: transparent;
+    border: 1.5px dashed var(--grey-purple);
+    color: var(--grey-purple);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+  .cmc-add-btn:hover { background: var(--cream-light); }
+
+  .cmc-choice-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .cmc-choice {
+    border: 1.5px solid rgba(142, 118, 146, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    background: var(--cream-light);
+  }
+  .cmc-choice.selected {
+    border-color: var(--plum-deep);
+    background: #F8F0F6;
+  }
+  .cmc-choice-title {
+    font-weight: 700;
+    color: var(--plum-dark);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .cmc-choice-desc { font-size: 13px; color: var(--ink); line-height: 1.7; }
+
+  .cmc-nav { display: flex; justify-content: space-between; margin-top: 26px; gap: 12px; }
+  .cmc-btn {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 12px 26px;
+    cursor: pointer;
+    border: none;
+  }
+  .cmc-btn-primary { background: var(--plum-dark); color: var(--white); }
+  .cmc-btn-primary:hover { background: var(--plum-deep); }
+  .cmc-btn-ghost { background: transparent; color: var(--grey-purple); border: 1.5px solid var(--grey-purple); }
+  .cmc-btn-ghost:hover { background: var(--cream-light); }
+  .cmc-btn-full { width: 100%; text-align: center; }
+
+  .cmc-start-btn {
+    display: block;
+    width: 100%;
+    margin-top: 26px;
+    background: var(--plum-dark);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 999px;
+    padding: 16px;
+    cursor: pointer;
+  }
+  .cmc-start-btn:hover { background: var(--plum-deep); }
+
+  /* ---- 摘要頁 ---- */
+  .cmc-summary-block { margin-bottom: 22px; }
+  .cmc-summary-block h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--plum-dark);
+    font-size: 16px;
+    margin: 0 0 10px;
+    border-bottom: 1px solid var(--rose-smoke);
+    padding-bottom: 8px;
+  }
+  .cmc-summary-item {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .cmc-summary-item b { color: var(--plum-deep); }
+  .cmc-result-banner {
+    background: var(--plum-dark);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .cmc-result-banner .tag { font-size: 12px; opacity: 0.75; margin-bottom: 6px; }
+  .cmc-result-banner .title { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 700; }
+
+  .cmc-signoff {
+    text-align: center;
+    margin-top: 34px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--rose-smoke);
+  }
+  .cmc-signoff .quote {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15.5px;
+    color: var(--plum-deep);
+    line-height: 1.9;
+    margin-bottom: 10px;
+  }
+  .cmc-signoff .sign { font-size: 13px; color: var(--grey-purple); }
+
+  .cmc-subscribe {
+    margin-top: 26px;
+    background: var(--cream-light);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .cmc-subscribe p { font-size: 13.5px; color: var(--ink); margin: 0 0 12px; line-height: 1.7; }
+  .cmc-subscribe-row { display: flex; gap: 8px; }
+  .cmc-subscribe-row input {
+    flex: 1;
+    border: 1px solid rgba(142, 118, 146, 0.3);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  .cmc-subscribe-row button {
+    background: var(--plum-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cmc-note { font-size: 11.5px; color: var(--grey-purple); margin-top: 8px; }
+  .cmc-thanks { font-size: 13px; color: var(--plum-deep); font-weight: 700; }
+
+  .cmc-hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    .cmc-h1 { font-size: 24px; }
+    .cmc-card { padding: 22px 18px; }
+    .cmc-subscribe-row { flex-direction: column; }
+  }
+
+  @media print {
+    .cmc-noprint { display: none !important; }
+    .cmc-root { background: white; padding: 0; }
+    .cmc-card { box-shadow: none; }
+  }
+
+  .cmc-backlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--grey-purple);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .cmc-backlink:hover { color: var(--plum-deep); }
+</style>
+</head>
+<body>
+
+<div class="cmc-root" id="cmcRoot">
+  <div class="cmc-wrap">
+
+    <a class="cmc-backlink cmc-noprint" href="index.html">← 回工具總覽</a>
+
+    <!-- 開場 -->
+    <div id="cmc-intro">
+      <div class="cmc-eyebrow">芙蘿拉的職涯工具箱</div>
+      <h1 class="cmc-h1">職涯市場健檢法</h1>
+      <p class="cmc-lede">如果你最近也對工作有點猶豫，先別急著問「我要不要離職？」</p>
+      <p class="cmc-lede">花15分鐘，跟著四個步驟，把感覺變成看得見的答案。</p>
+      <div class="cmc-quote">你比你想的，更清楚自己要什麼。只是有時候，還沒看到而已。</div>
+      <button class="cmc-start-btn cmc-noprint" onclick="cmcGoto(1)">開始健檢</button>
+    </div>
+
+    <!-- 進度路徑 -->
+    <div id="cmc-progress" class="cmc-path cmc-hidden cmc-noprint">
+      <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+        <path d="M 20 30 Q 140 5, 200 30 T 380 30" fill="none" stroke="#CEB2BD" stroke-width="3"/>
+        <path id="cmcPathDone" d="M 20 30 Q 140 5, 200 30 T 380 30" fill="none" stroke="#482A41" stroke-width="3" stroke-dasharray="0 400"/>
+        <circle id="wp1" cx="20" cy="30" r="8" fill="#CEB2BD"/>
+        <circle id="wp2" cx="147" cy="17" r="8" fill="#CEB2BD"/>
+        <circle id="wp3" cx="253" cy="17" r="8" fill="#CEB2BD"/>
+        <circle id="wp4" cx="380" cy="30" r="8" fill="#CEB2BD"/>
+      </svg>
+      <div class="cmc-path-label">
+        <span id="lbl1">盤點能力</span>
+        <span id="lbl2">找職缺</span>
+        <span id="lbl3">探索面試</span>
+        <span id="lbl4">做決定</span>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="cmc-step-1" class="cmc-card cmc-hidden">
+      <span class="cmc-step-tag">STEP 1 / 4</span>
+      <h2 class="cmc-step-title">盤點現在擁有的能力</h2>
+      <p class="cmc-step-desc">不要只寫職稱或工作內容，寫出你真正帶來的價值。例如不是「負責社群」，而是「重新規劃社群內容，讓互動率提高」。</p>
+      <div class="cmc-field">
+        <label>最近三年，你解決過什麼問題？</label>
+        <textarea id="s1q1" placeholder="想到什麼寫什麼，不用整理得很完整"></textarea>
+      </div>
+      <div class="cmc-field">
+        <label>你創造過哪些具體成果？</label>
+        <textarea id="s1q2"></textarea>
+      </div>
+      <div class="cmc-field">
+        <label>有哪些事情，是別人會特別來找你處理的？</label>
+        <textarea id="s1q3"></textarea>
+      </div>
+      <div class="cmc-field">
+        <label>你現在會做、但三年前還不會的是什麼？</label>
+        <textarea id="s1q4"></textarea>
+      </div>
+      <div class="cmc-nav cmc-noprint">
+        <span></span>
+        <button class="cmc-btn cmc-btn-primary" onclick="cmcGoto(2)">下一步</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="cmc-step-2" class="cmc-card cmc-hidden">
+      <span class="cmc-step-tag">STEP 2 / 4</span>
+      <h2 class="cmc-step-title">找三個你可能有興趣的職缺</h2>
+      <p class="cmc-step-desc">不用急著投履歷，先觀察這三個職缺，看看自己跟下一站之間，究竟差多遠。</p>
+
+      <div class="cmc-job-card">
+        <div class="cmc-job-num">職缺一</div>
+        <div class="cmc-field"><label>職缺名稱</label><input type="text" id="s2a-title"></div>
+        <div class="cmc-field"><label>這個職缺最重視的能力是什麼？</label><input type="text" id="s2a-req"></div>
+        <div class="cmc-field"><label>我已經具備、還缺乏的分別是什麼？</label><input type="text" id="s2a-gap"></div>
+      </div>
+      <div class="cmc-job-card">
+        <div class="cmc-job-num">職缺二</div>
+        <div class="cmc-field"><label>職缺名稱</label><input type="text" id="s2b-title"></div>
+        <div class="cmc-field"><label>這個職缺最重視的能力是什麼？</label><input type="text" id="s2b-req"></div>
+        <div class="cmc-field"><label>我已經具備、還缺乏的分別是什麼？</label><input type="text" id="s2b-gap"></div>
+      </div>
+      <div class="cmc-job-card">
+        <div class="cmc-job-num">職缺三</div>
+        <div class="cmc-field"><label>職缺名稱</label><input type="text" id="s2c-title"></div>
+        <div class="cmc-field"><label>這個職缺最重視的能力是什麼？</label><input type="text" id="s2c-req"></div>
+        <div class="cmc-field"><label>我已經具備、還缺乏的分別是什麼？</label><input type="text" id="s2c-gap"></div>
+      </div>
+
+      <div class="cmc-nav cmc-noprint">
+        <button class="cmc-btn cmc-btn-ghost" onclick="cmcGoto(1)">上一步</button>
+        <button class="cmc-btn cmc-btn-primary" onclick="cmcGoto(3)">下一步</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="cmc-step-3" class="cmc-card cmc-hidden">
+      <span class="cmc-step-tag">STEP 3 / 4</span>
+      <h2 class="cmc-step-title">安排幾次探索性面試</h2>
+      <p class="cmc-step-desc">不用只想著一定要錄取。每次面試結束後，記下這三件事。</p>
+      <div id="cmc-interview-list"></div>
+      <button class="cmc-add-btn cmc-noprint" onclick="cmcAddInterview()">+ 新增一次面試紀錄</button>
+      <div class="cmc-nav cmc-noprint">
+        <button class="cmc-btn cmc-btn-ghost" onclick="cmcGoto(2)">上一步</button>
+        <button class="cmc-btn cmc-btn-primary" onclick="cmcGoto(4)">下一步</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="cmc-step-4" class="cmc-card cmc-hidden">
+      <span class="cmc-step-tag">STEP 4 / 4</span>
+      <h2 class="cmc-step-title">留下、補強，還是離開？</h2>
+      <p class="cmc-step-desc">留下不代表沒有勇氣，離開也不代表一定比較進步。選一個現在最貼近你的答案。</p>
+
+      <div class="cmc-choice-group" id="cmc-choice-group">
+        <div class="cmc-choice" data-val="往下一站" onclick="cmcSelectChoice(this)">
+          <div class="cmc-choice-title">往下一站</div>
+          <div class="cmc-choice-desc">能力與市場需求已經接得上，可以開始認真選擇下一站。</div>
+        </div>
+        <div class="cmc-choice" data-val="繼續學習" onclick="cmcSelectChoice(this)">
+          <div class="cmc-choice-title">繼續學習</div>
+          <div class="cmc-choice-desc">方向是對的，但還缺一段經驗、作品或證照。</div>
+        </div>
+        <div class="cmc-choice" data-val="暫時留下" onclick="cmcSelectChoice(this)">
+          <div class="cmc-choice-title">暫時留下</div>
+          <div class="cmc-choice-desc">外面的選項未必更適合，現在的工作仍有可以利用的資源。</div>
+        </div>
+      </div>
+
+      <div class="cmc-field">
+        <label>為什麼是這個選擇？</label>
+        <textarea id="s4reason" placeholder="寫下你的理由，這是你為自己做的決定"></textarea>
+      </div>
+
+      <div class="cmc-nav cmc-noprint">
+        <button class="cmc-btn cmc-btn-ghost" onclick="cmcGoto(3)">上一步</button>
+        <button class="cmc-btn cmc-btn-primary" onclick="cmcFinish()">完成健檢</button>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div id="cmc-summary" class="cmc-card cmc-hidden">
+      <div class="cmc-eyebrow">你的健檢結果</div>
+      <h2 class="cmc-h1" style="font-size:22px;">職涯市場健檢報告</h2>
+      <div id="cmc-summary-body"></div>
+
+      <div class="cmc-signoff">
+        <div class="quote">你比你想的，更清楚自己要什麼。只是有時候，還沒看到而已。</div>
+        <div class="sign">我是芙蘿拉，陪你看懂方向的人。</div>
+      </div>
+
+      <div class="cmc-subscribe cmc-noprint">
+        <p>想收到更多職涯相關訊息，訂閱《芙蘿拉的來信》，每週一封。</p>
+        <div class="cmc-subscribe-row" id="cmc-sub-form">
+          <input type="text" id="cmc-email" placeholder="輸入你的Email">
+          <button onclick="cmcSubscribe()">訂閱電子報</button>
+        </div>
+        <div id="cmc-sub-thanks" class="cmc-thanks cmc-hidden">謝謝你，我們電子報見。</div>
+        <div class="cmc-note">（打樣版本，正式上線後會串接Kit訂閱表單）</div>
+      </div>
+
+      <div class="cmc-nav cmc-noprint" style="margin-top:20px;">
+        <button class="cmc-btn cmc-btn-ghost" onclick="cmcGoto(4)">回上一步修改</button>
+        <button class="cmc-btn cmc-btn-primary" onclick="window.print()">列印／匯出PDF</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var cmcCurrentStep = 0;
+    var cmcInterviewCount = 0;
+    var cmcChoice = '';
+
+    function $(id) { return document.getElementById(id); }
+
+    window.cmcGoto = function (step) {
+      cmcCurrentStep = step;
+      $('cmc-intro').classList.add('cmc-hidden');
+      for (var i = 1; i <= 4; i++) {
+        $('cmc-step-' + i).classList.add('cmc-hidden');
+      }
+      $('cmc-summary').classList.add('cmc-hidden');
+      $('cmc-step-' + step).classList.remove('cmc-hidden');
+
+      var prog = $('cmc-progress');
+      prog.classList.remove('cmc-hidden');
+
+      var dashLength = [0, 130, 260, 340, 400];
+      $('cmcPathDone').setAttribute('stroke-dasharray', dashLength[step] + ' 400');
+
+      for (var j = 1; j <= 4; j++) {
+        var dot = $('wp' + j);
+        var lbl = $('lbl' + j);
+        if (j <= step) {
+          dot.setAttribute('fill', '#482A41');
+          lbl.classList.add('active');
+        } else {
+          dot.setAttribute('fill', '#CEB2BD');
+          lbl.classList.remove('active');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (cmcInterviewCount === 0 && step === 3) {
+        cmcAddInterview();
+      }
+    };
+
+    window.cmcAddInterview = function () {
+      cmcInterviewCount++;
+      var idx = cmcInterviewCount;
+      var div = document.createElement('div');
+      div.className = 'cmc-job-card';
+      div.innerHTML =
+        '<div class="cmc-job-num">面試紀錄 ' + idx + '</div>' +
+        '<div class="cmc-field"><label>公司／職位</label><input type="text" id="s3-' + idx + '-company"></div>' +
+        '<div class="cmc-field"><label>對方最感興趣的是哪一段經驗？</label><textarea id="s3-' + idx + '-interest"></textarea></div>' +
+        '<div class="cmc-field"><label>這次面試中，發現最需要補強的是什麼？</label><textarea id="s3-' + idx + '-gap"></textarea></div>';
+      $('cmc-interview-list').appendChild(div);
+    };
+
+    window.cmcSelectChoice = function (el) {
+      var all = document.querySelectorAll('#cmc-choice-group .cmc-choice');
+      for (var i = 0; i < all.length; i++) { all[i].classList.remove('selected'); }
+      el.classList.add('selected');
+      cmcChoice = el.getAttribute('data-val');
+    };
+
+    function val(id) {
+      var el = $(id);
+      return el && el.value ? el.value.trim() : '';
+    }
+
+    function line(label, text) {
+      if (!text) return '';
+      return '<div class="cmc-summary-item"><b>' + label + '：</b>' + text + '</div>';
+    }
+
+    window.cmcFinish = function () {
+      var body = '';
+
+      body += '<div class="cmc-summary-block"><h3>盤點能力</h3>';
+      body += line('解決過的問題', val('s1q1'));
+      body += line('創造的成果', val('s1q2'));
+      body += line('別人會找你處理的事', val('s1q3'));
+      body += line('三年來新增的能力', val('s1q4'));
+      body += '</div>';
+
+      body += '<div class="cmc-summary-block"><h3>觀察的職缺</h3>';
+      ['a', 'b', 'c'].forEach(function (k) {
+        var t = val('s2' + k + '-title');
+        if (t) {
+          body += '<div class="cmc-summary-item"><b>' + t + '</b><br>重視能力：' + val('s2' + k + '-req') + '<br>已具備／還缺乏：' + val('s2' + k + '-gap') + '</div>';
+        }
+      });
+      body += '</div>';
+
+      if (cmcInterviewCount > 0) {
+        body += '<div class="cmc-summary-block"><h3>面試觀察</h3>';
+        for (var i = 1; i <= cmcInterviewCount; i++) {
+          var c = val('s3-' + i + '-company');
+          if (c) {
+            body += '<div class="cmc-summary-item"><b>' + c + '</b><br>' + val('s3-' + i + '-interest') + '<br>需要補強：' + val('s3-' + i + '-gap') + '</div>';
+          }
+        }
+        body += '</div>';
+      }
+
+      if (cmcChoice) {
+        body += '<div class="cmc-result-banner"><div class="tag">你的答案</div><div class="title">' + cmcChoice + '</div></div>';
+      }
+      body += line('理由', val('s4reason'));
+
+      $('cmc-summary-body').innerHTML = body;
+
+      $('cmc-progress').classList.add('cmc-hidden');
+      $('cmc-step-4').classList.add('cmc-hidden');
+      $('cmc-summary').classList.remove('cmc-hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.cmcSubscribe = function () {
+      var email = val('cmc-email');
+      if (!email) return;
+      $('cmc-sub-form').classList.add('cmc-hidden');
+      $('cmc-sub-thanks').classList.remove('cmc-hidden');
+    };
+  })();
+</script>
+
+</body>
+</html>
