@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="回答一個問題，讓芙蘿拉直接帶你到現在最適合的工具，不用自己從五個裡面挑。">
+<title>找到你現在需要的工具｜心世界芙蘿拉</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+  :root{
+    --cream:#E2D2C8;
+    --cream-light:#F3EBE6;
+    --plum-dark:#482A41;
+    --plum-deep:#572E54;
+    --rose-smoke:#CEB2BD;
+    --grey-purple:#8E7692;
+    --ink:#3A2A38;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Noto Sans TC',sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--cream-light) 0%,var(--cream) 100%);
+    min-height:100vh;
+    padding:48px 20px 64px;
+  }
+  .backlink{
+    position:fixed;top:14px;left:14px;z-index:999;font-size:12px;color:var(--grey-purple);
+    background:rgba(255,255,255,0.85);padding:6px 12px;border-radius:999px;text-decoration:none;
+    box-shadow:0 2px 8px rgba(72,42,65,0.12);
+  }
+  .wrap{max-width:600px;margin:0 auto}
+  .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--grey-purple);font-weight:500;margin-bottom:10px;text-align:center}
+  h1{
+    font-family:'Noto Serif TC',serif;
+    font-size:27px;font-weight:700;color:var(--plum-dark);
+    line-height:1.5;margin:0 0 14px;text-align:center;
+  }
+  .lede{font-size:15px;line-height:1.9;color:var(--ink);text-align:center;margin:0 auto 36px;max-width:440px}
+
+  .screen{display:none}
+  .screen.active{display:block}
+
+  .q-text{font-size:18px;font-weight:600;color:var(--plum-dark);line-height:1.6;margin-bottom:20px;text-align:center}
+  .options{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    background:var(--white);border-radius:16px;padding:18px 20px;
+    box-shadow:0 8px 24px rgba(72,42,65,0.07);
+    cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;
+    border:1.5px solid transparent;
+  }
+  .opt:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(72,42,65,0.13);border-color:var(--rose-smoke)}
+  .opt-title{font-size:15px;font-weight:600;color:var(--plum-dark);margin-bottom:4px}
+  .opt-desc{font-size:13px;color:var(--grey-purple);line-height:1.6}
+
+  .result-card{
+    background:var(--white);border-radius:18px;padding:32px 28px;text-align:center;
+    box-shadow:0 10px 30px rgba(72,42,65,0.08);
+  }
+  .result-tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--white);
+    background:var(--plum-deep);padding:4px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  .result-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:var(--plum-dark);margin-bottom:10px}
+  .result-desc{font-size:14px;color:var(--ink);line-height:1.8;margin-bottom:24px}
+  .go-btn{
+    display:block;width:100%;padding:14px;background:var(--plum-deep);color:var(--white);
+    border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;
+    text-decoration:none;font-family:inherit;
+  }
+  .go-btn:hover{background:var(--plum-dark)}
+  .retry{
+    display:block;text-align:center;margin-top:16px;font-size:13px;color:var(--grey-purple);
+    background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit;
+  }
+  .all-tools-link{display:block;text-align:center;margin-top:32px;font-size:13px;color:var(--grey-purple);text-decoration:none}
+  .all-tools-link:hover{color:var(--plum-deep)}
+</style>
+</head>
+<body>
+<a class="backlink" href="index.html">← 回工具總覽</a>
+<div class="wrap">
+
+  <div class="screen active" id="s-q">
+    <div class="eyebrow">心世界芙蘿拉 · 職涯工具箱</div>
+    <h1>找到你現在需要的工具</h1>
+    <p class="lede">不用自己從五個裡面選，回答一個問題，我直接帶你去最適合的地方。</p>
+    <div class="q-text">你現在最想要的是什麼？</div>
+    <div class="options" id="opts"></div>
+  </div>
+
+  <div class="screen" id="s-result">
+    <div class="result-card">
+      <div class="result-tag" id="r-tag"></div>
+      <div class="result-title" id="r-title"></div>
+      <div class="result-desc" id="r-desc"></div>
+      <a class="go-btn" id="r-link" href="#">開始 →</a>
+    </div>
+    <button class="retry" onclick="restart()">重新選一次</button>
+  </div>
+
+  <a class="all-tools-link" href="index.html">或者，我想自己看看所有工具 →</a>
+
+</div>
+<script>
+const OPTS = [
+  {
+    title: "搞清楚要不要繼續留在這份工作",
+    desc: "花15分鐘盤點能力、觀察職缺、安排探索面試",
+    tag: "最新",
+    resultTitle: "職涯市場健檢法",
+    resultDesc: "還在猶豫要不要離職？先別急著問「我要不要走」，跟著四個步驟，把感覺變成看得見的答案。",
+    link: "職涯市場健檢法.html"
+  },
+  {
+    title: "弄懂自己現在到底卡在哪裡",
+    desc: "6個問題，3分鐘，找出你的卡點類型",
+    tag: "測驗",
+    resultTitle: "職涯卡點測驗",
+    resultDesc: "6個問題，3分鐘，找出你現在卡在迷霧、卡關、還是心累，獲得芙蘿拉的個人化洞察。",
+    link: "quiz.html"
+  },
+  {
+    title: "只是想要今天有個小提醒",
+    desc: "許一個願，抽一張沒有逆位的今日牌卡",
+    tag: "每日",
+    resultTitle: "每日塔羅",
+    resultDesc: "許下一個今天想被提醒的願望，抽一張沒有逆位、只給你正向提醒的今日牌卡。",
+    link: "daily-tarot.html"
+  },
+  {
+    title: "心裡有個模糊的方向，想寫清楚",
+    desc: "四個提問，把感覺寫成具體的計畫",
+    tag: "工作表",
+    resultTitle: "夢想工作表",
+    resultDesc: "四個提問，幫你把心裡模糊的方向，一筆一筆寫成具體的計畫。",
+    link: "flora_dream_worksheet.html"
+  },
+  {
+    title: "職場上正卡在人際或處境的難題",
+    desc: "那些沒人明說、但早晚會遇到的處境",
+    tag: "指南",
+    resultTitle: "職場生存指南",
+    resultDesc: "職場上那些沒有人明說、但你早晚會遇到的處境，芙蘿拉陪你一起拆解。",
+    link: "workplace-survival.html"
+  }
+];
+
+const optsEl = document.getElementById('opts');
+OPTS.forEach((o, i) => {
+  const d = document.createElement('div');
+  d.className = 'opt';
+  d.innerHTML = `<div class="opt-title">${o.title}</div><div class="opt-desc">${o.desc}</div>`;
+  d.onclick = () => showResult(i);
+  optsEl.appendChild(d);
+});
+
+function showResult(i) {
+  const o = OPTS[i];
+  document.getElementById('r-tag').textContent = o.tag;
+  document.getElementById('r-title').textContent = o.resultTitle;
+  document.getElementById('r-desc').textContent = o.resultDesc;
+  document.getElementById('r-link').href = o.link;
+  document.getElementById('s-q').classList.remove('active');
+  document.getElementById('s-result').classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function restart() {
+  document.getElementById('s-result').classList.remove('active');
+  document.getElementById('s-q').classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
