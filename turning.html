@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>轉彎以前，先看清楚｜心世界芙蘿拉</title>
+<meta name="description" content="6 個問題，從外在局勢與內在狀態，看看現在的你，是真的該轉彎，還是需要先整理一下。">
+<meta property="og:title" content="轉彎以前，先看清楚｜心世界芙蘿拉">
+<meta property="og:description" content="6 個問題，看看現在的你，是真的該轉彎，還是需要先整理一下。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+/* Layout: one narrow reading column; two statement groups mapped to the two axes, then a 2x2 map of the four turning states */
+:root {
+  --bg: #EAE0DC;
+  --surface: #F6F0ED;
+  --line: #D9C8CC;
+  --fg: #482A41;
+  --muted: #7A6377;
+  --accent: #572E54;
+  --rose: #CEB2BD;
+  --rose-soft: #E6D3DA;
+  --on-accent: #F6F0ED;
+  --warn: #9A3B4F;
+  --display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #23161F; --surface: #2F1F2B; --line: #4A3445; --fg: #EFE5E1; --muted: #BBA6B4;
+    --accent: #CEB2BD; --rose: #8E7692; --rose-soft: #3E2A39; --on-accent: #2A1A26; --warn: #E59AAB;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #23161F; --surface: #2F1F2B; --line: #4A3445; --fg: #EFE5E1; --muted: #BBA6B4;
+  --accent: #CEB2BD; --rose: #8E7692; --rose-soft: #3E2A39; --on-accent: #2A1A26; --warn: #E59AAB;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-inline: 16px;
+  padding-block: 32px 56px;
+}
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.stack { display: flex; flex-direction: column; gap: 40px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 7vw, 42px); line-height: 1.3; margin: 8px 0 16px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.4; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lead { max-width: 34em; }
+.lead + .lead { margin-top: 10px; }
+.formula {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 18px;
+}
+.formula span.x { color: var(--muted); font-weight: 500; }
+.chip { border: 1px solid var(--accent); border-radius: 999px; padding: 4px 14px; }
+
+.group { display: flex; flex-direction: column; gap: 18px; }
+.group-head { display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.group-head p { color: var(--muted); font-size: 14px; }
+.qs { display: flex; flex-direction: column; gap: 28px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q legend { font-weight: 500; padding: 0; margin-bottom: 10px; line-height: 1.6; }
+.q-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.opt { position: relative; min-width: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt label {
+  display: block; cursor: pointer; text-align: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 8px; font-size: 15px; transition: border-color .15s, background .15s;
+}
+.opt label:hover { border-color: var(--rose); }
+.opt input:checked + label { background: var(--rose-soft); border-color: var(--accent); font-weight: 700; }
+.opt input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.q.missing legend { color: var(--warn); }
+
+.actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+button.primary {
+  font: inherit; font-weight: 700; font-size: 16px;
+  background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px;
+  padding: 12px 28px; cursor: pointer;
+}
+button.primary:focus-visible, button.ghost:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+button.ghost {
+  font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); color: var(--fg);
+  border-radius: 999px; padding: 8px 18px; cursor: pointer;
+}
+.msg { color: var(--warn); font-size: 14px; min-height: 1.5em; }
+
+.map-sec { display: flex; flex-direction: column; gap: 16px; }
+.map-sec > p { color: var(--muted); font-size: 14px; }
+.map { display: grid; grid-template-columns: auto 1fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 8px; }
+.axis-y { grid-row: 1 / 3; grid-column: 1; writing-mode: vertical-rl; font-size: 12px; letter-spacing: .1em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.axis-x { grid-row: 3; grid-column: 2 / 4; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.cell {
+  min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  padding: 12px; display: flex; flex-direction: column; gap: 4px; transition: background .2s, border-color .2s;
+}
+.cell strong { font-family: var(--display); font-size: 16px; }
+.cell span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cell.on { background: var(--accent); border-color: var(--accent); }
+.cell.on strong, .cell.on span { color: var(--on-accent); }
+
+.result { display: flex; flex-direction: column; gap: 18px; background: var(--surface); border: 1px solid var(--accent); border-radius: 16px; padding: 24px 20px; }
+.result .type { font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1.3; }
+.result .sub { font-family: var(--display); font-weight: 500; color: var(--muted); margin-top: -10px; }
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 5.5em 1fr 3em; align-items: center; gap: 10px; font-size: 14px; }
+.bar { height: 8px; border-radius: 999px; background: var(--rose-soft); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar-row .num { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.next { border-top: 1px solid var(--line); padding-top: 14px; }
+.next b { display: block; font-size: 13px; letter-spacing: .1em; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+.gold { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.7; border-left: 3px solid var(--rose); padding-left: 14px; }
+.quote { font-family: var(--display); font-weight: 500; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a {
+  text-decoration: none; font-size: 15px; font-weight: 500; border-radius: 999px; padding: 9px 18px;
+  border: 1px solid var(--accent); color: var(--fg);
+}
+.links a.solid { background: var(--accent); color: var(--on-accent); }
+.links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.share { font-size: 14px; color: var(--muted); }
+
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<style>body{margin:0}</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">《整理100件事》028｜心世界芙蘿拉</p>
+    <h1>轉彎以前，先看清楚</h1>
+    <p class="lead">6 個問題，看看現在的你，是真的該轉彎，還是需要先整理一下。</p>
+    <p class="lead">同樣一句「我想離開」，背後的原因可能完全不一樣。憑第一個直覺回答就好，大約 2 分鐘。</p>
+    <div class="formula"><span class="chip">外在局勢</span><span class="x">×</span><span class="chip">內在狀態</span></div>
+  </header>
+
+  <form id="quiz" novalidate>
+    <div class="stack">
+      <section class="group" aria-labelledby="g1">
+        <div class="group-head">
+          <h2 id="g1">外在局勢</h2>
+          <p>看環境：外面的路，變了沒有？</p>
+        </div>
+        <div class="qs" id="ext"></div>
+      </section>
+
+      <section class="group" aria-labelledby="g2">
+        <div class="group-head">
+          <h2 id="g2">內在狀態</h2>
+          <p>看自己：你還想不想走這條路？</p>
+        </div>
+        <div class="qs" id="int"></div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="submit-btn">看我的結果</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </form>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <p class="eyebrow">你的轉彎狀態</p>
+    <p class="type" id="r-type"></p>
+    <p class="sub" id="r-sub"></p>
+    <div class="bars">
+      <div class="bar-row"><span>外在局勢</span><div class="bar"><i id="b-ext"></i></div><span class="num" id="n-ext"></span></div>
+      <div class="bar-row"><span>內在狀態</span><div class="bar"><i id="b-int"></i></div><span class="num" id="n-int"></span></div>
+    </div>
+    <p id="r-desc"></p>
+    <div class="next"><b>下一步</b><p id="r-next"></p></div>
+    <p class="gold" id="r-gold"></p>
+    <p class="quote">你比你想的，更清楚自己要什麼。<br>只是有時候，還沒看到而已。</p>
+    <div class="links">
+      <a class="solid" href="https://forms.gle/VZHtdif9NxjtuHsf8" target="_blank" rel="noopener">預約職涯決策諮詢</a>
+      <a href="https://thoughtful-author-1467.kit.com/26aea5d47c" target="_blank" rel="noopener">訂閱《芙蘿拉的來信》</a>
+    </div>
+    <p class="share">截圖你的結果，回到影片留言告訴我，你是哪一型。</p>
+    <div><button type="button" class="ghost" id="reset-btn">重新作答</button></div>
+  </section>
+
+  <section class="map-sec" aria-labelledby="map-h">
+    <h2 id="map-h">四種轉彎狀態</h2>
+    <p>兩邊各自看完，會落在其中一格。做完檢測，你的位置會亮起來。</p>
+    <div class="map">
+      <div class="axis-y"><span>內在想走 高</span><span>低</span></div>
+      <div class="cell" data-q="LH"><strong>方向重整型</strong><span>外在沒變，你長出新方向</span></div>
+      <div class="cell" data-q="HH"><strong>準備轉彎型</strong><span>外在變了，你也想走</span></div>
+      <div class="cell" data-q="LL"><strong>充電暫停型</strong><span>外在沒變，你需要休息</span></div>
+      <div class="cell" data-q="HL"><strong>穩住練功型</strong><span>外在變了，你還想留</span></div>
+      <div class="axis-x"><span>外在變化 低</span><span>高</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>心世界芙蘿拉｜職涯關鍵決策顧問</span>
+    <span>這份檢測是整理思緒的起點，幫你看清楚現在的狀態，結果僅供參考。</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var OPTS = ["是", "有一點", "不是"];
+  var VALS = [2, 1, 0];
+  var EXT = [
+    "最近半年，公司或產業的發展，讓我開始擔心自己的未來。",
+    "我現在的工作環境，已經很難提供我想要的成長或機會。",
+    "即使我繼續努力，現有環境可以改變的空間還是很有限。"
+  ];
+  var INT = [
+    "就算休息一段時間，我對這份工作的熱情還是回不來。",
+    "我已經開始對另一種工作或生活方式，產生明確的嚮往。",
+    "如果不用考慮別人的期待，我其實知道自己想往哪裡走。"
+  ];
+
+  var TYPES = {
+    LL: { name: "充電暫停型", sub: "外在沒變 × 內在疲累",
+      desc: "你現在比較像是累了。環境還撐得住你，你需要的是先把力氣找回來。",
+      next: "先休息、調整工作量，把壓力來源一項一項整理出來，再決定要不要轉彎。",
+      gold: "累的時候，先照顧好自己，再做決定。" },
+    HL: { name: "穩住練功型", sub: "外在變了 × 內在還想留",
+      desc: "你對現在的方向還有認同，只是環境正在改變。",
+      next: "補能力、看趨勢，慢慢準備好第二條路，讓自己在變動裡站得穩。",
+      gold: "想留下，就為外面的變化先做好準備。" },
+    LH: { name: "方向重整型", sub: "外在沒變 × 內在想走",
+      desc: "公司還是那間公司，改變的是你。現在的你，跟當初選這條路的你，已經走到不同的階段。",
+      next: "先整理清楚你真正想要的是什麼，再決定要怎麼轉。",
+      gold: "你已經走到人生的下一個階段了。" },
+    HH: { name: "準備轉彎型", sub: "外在變了 × 內在也想走",
+      desc: "外面的環境正在改變，你的內心也開始往另一個方向走。兩邊都給了訊號。",
+      next: "穩穩地準備就好：盤點你的資源、能力、時間，還有下一站在哪裡。",
+      gold: "當外面的路變了，你心裡也想轉彎，就是開始準備下一段路的時候。" }
+  };
+
+  function render(list, mountId, prefix, startNum) {
+    var html = "";
+    list.forEach(function (text, i) {
+      var name = prefix + i;
+      html += '<fieldset class="q" id="f-' + name + '"><legend><span class="q-num">' + (startNum + i) + '.</span>' + text + '</legend><div class="opts">';
+      OPTS.forEach(function (label, k) {
+        var id = name + "-" + k;
+        html += '<div class="opt"><input type="radio" name="' + name + '" id="' + id + '" value="' + VALS[k] + '"><label for="' + id + '">' + label + '</label></div>';
+      });
+      html += '</div></fieldset>';
+    });
+    document.getElementById(mountId).innerHTML = html;
+  }
+  render(EXT, "ext", "e", 1);
+  render(INT, "int", "i", 4);
+
+  var form = document.getElementById("quiz");
+  var msg = document.getElementById("msg");
+  var result = document.getElementById("result");
+
+  function score(prefix, n) {
+    var total = 0, missing = [];
+    for (var i = 0; i < n; i++) {
+      var picked = form.querySelector('input[name="' + prefix + i + '"]:checked');
+      var fs = document.getElementById("f-" + prefix + i);
+      if (picked) { total += Number(picked.value); fs.classList.remove("missing"); }
+      else { missing.push(fs); fs.classList.add("missing"); }
+    }
+    return { total: total, missing: missing };
+  }
+
+  form.addEventListener("change", function (e) {
+    var fs = e.target.closest("fieldset");
+    if (fs) fs.classList.remove("missing");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ex = score("e", EXT.length), it = score("i", INT.length);
+    var missing = ex.missing.concat(it.missing);
+    if (missing.length) {
+      msg.textContent = "還有 " + missing.length + " 題沒回答，標成紅字的題目選一個最接近的就好。";
+      missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    msg.textContent = "";
+    var max = EXT.length * 2;
+    var key = (ex.total >= 4 ? "H" : "L") + (it.total >= 4 ? "H" : "L");
+    var t = TYPES[key];
+    document.getElementById("r-type").textContent = t.name;
+    document.getElementById("r-sub").textContent = t.sub;
+    document.getElementById("r-desc").textContent = t.desc;
+    document.getElementById("r-next").textContent = t.next;
+    document.getElementById("r-gold").textContent = t.gold;
+    document.getElementById("b-ext").style.width = (ex.total / max * 100) + "%";
+    document.getElementById("b-int").style.width = (it.total / max * 100) + "%";
+    document.getElementById("n-ext").textContent = ex.total + "/" + max;
+    document.getElementById("n-int").textContent = it.total + "/" + max;
+    document.querySelectorAll(".cell").forEach(function (c) { c.classList.toggle("on", c.dataset.q === key); });
+    result.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    form.reset();
+    result.hidden = true;
+    msg.textContent = "";
+    document.querySelectorAll(".cell").forEach(function (c) { c.classList.remove("on"); });
+    document.querySelectorAll("fieldset.missing").forEach(function (f) { f.classList.remove("missing"); });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+</body>
+</html>
