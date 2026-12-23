@@ -74,10 +74,11 @@
     .hero-title{font-size:24px}
     .q-text{font-size:18px}
   }
+  body{padding-top:56px!important}
 </style>
 </head>
 <body>
-<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:999;font-size:12px;color:#8E7692;background:rgba(255,255,255,0.85);padding:6px 12px;border-radius:999px;text-decoration:none;font-family:sans-serif;box-shadow:0 2px 8px rgba(72,42,65,0.12);">← 回工具總覽</a>
+<a href="index.html" style="position:absolute;top:14px;left:14px;z-index:999;font-size:12px;color:#8E7692;background:rgba(255,255,255,0.85);padding:6px 12px;border-radius:999px;text-decoration:none;font-family:sans-serif;box-shadow:0 2px 8px rgba(72,42,65,0.12);">← 回工具總覽</a>
 
 <div class="wrap">
 
@@ -91,23 +92,7 @@
       <div class="feature-item"><div class="feat-dot"></div>獲得芙蘿拉的個人化洞察</div>
       <div class="feature-item"><div class="feat-dot"></div>完全免費，3分鐘完成</div>
     </div>
-    <button class="primary-btn" onclick="goTo('s-email')">開始測驗 →</button>
-  </div>
-
-  <!-- 留 Email -->
-  <div class="screen" id="s-email">
-    <div class="brand">心世界芙蘿拉 × 職涯釐清工具</div>
-    <div class="hero-title">免費獲得你的<br>專屬測驗結果</div>
-    <div class="hero-sub">留下名字和 Email，<br>測驗完成後我會把<span class="highlight">結果和洞察</span>送到你的信箱。</div>
-    <div class="card">
-      <div class="field-label">你的名字（讓我知道怎麼叫你）</div>
-      <input class="field-input" id="user-name" type="text" placeholder="例如：小明、Annie..." oninput="validateForm()" />
-      <div class="field-label">你的 Email</div>
-      <input class="field-input" id="user-email" type="email" placeholder="your@email.com" oninput="validateForm()" />
-      <div class="email-error" id="email-error">請輸入有效的 Email 格式</div>
-      <div class="privacy-note">資料僅用於寄送測驗結果與芙蘿拉的每週電子報，隨時可退訂。</div>
-    </div>
-    <button class="primary-btn" id="submit-btn" onclick="submitEmail()" disabled>進入測驗 →</button>
+    <button class="primary-btn" onclick="startQuiz()">開始測驗 →</button>
   </div>
 
   <!-- 測驗 -->
@@ -136,9 +121,8 @@
     </div>
     <div class="cta-card">
       <div class="cta-title">每週一封信，陪你釐清職涯的迷霧</div>
-      <div class="cta-desc">訂閱《芙蘿拉的來信》——每週一封，陪你釐清職涯的迷霧，免費，隨時可退訂。</div>
-      <!-- ↓ 換成你的 Kit 訂閱連結 -->
-      <a class="primary-btn" href="https://thoughtful-author-1467.kit.com/26aea5d47c" target="_blank" style="text-decoration:none;display:block;text-align:center">免費訂閱電子報</a>
+      <div class="cta-desc">你測出哪一型？收到我的下一封信時，直接回信告訴我。<br>還沒訂閱的你，從下面加入《芙蘿拉的來信》，免費，隨時可退訂。</div>
+      <a class="primary-btn" href="https://newsletter.theworldspace111.com" target="_blank" style="text-decoration:none;display:block;text-align:center">免費訂閱電子報</a>
       <div class="cta-note">每週一封 · 免費 · 隨時退訂</div>
     </div>
     <button class="retry-btn" onclick="restart()">重新測驗</button>
@@ -159,20 +143,11 @@ const R={
   B:{tag:"卡關型",cls:"tag-b",title:"你遇到「卡關」了——知道，卻走不出去",desc:"你不是不知道方向，你是被某個東西擋住了。可能是恐懼、可能是對外界反應的顧慮，可能只是缺少一個「可以的信號」。這種卡，比迷茫更難受——因為你清清楚楚看得見自己走不動。",insight:"卡關的人通常需要的不是更多資訊，而是一個能幫你把卡點說清楚的人。說清楚了，往往就動了。"},
   C:{tag:"心累型",cls:"tag-c",title:"你陷入「心累」的循環——努力卻看不到終點",desc:"你不懶，你甚至比大多數人更努力。但當付出跟回報長期不對等，人很容易開始懷疑自己。這種懷疑，不是你的問題——是你需要一個人幫你重新看清楚：你到底在往哪裡走。",insight:"努力本身沒有問題。問題通常是方向需要微調，或者你承擔了不屬於你的重量。釐清之後，你會輕很多。"}
 };
-let cur=0,scores={A:0,B:0,C:0},sel=null,userName='';
+let cur=0,scores={A:0,B:0,C:0},sel=null;
 
 function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
 
-function validateForm(){
-  const e=document.getElementById('user-email').value;
-  const n=document.getElementById('user-name').value.trim();
-  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-  document.getElementById('email-error').style.display=e&&!ok?'block':'none';
-  document.getElementById('submit-btn').disabled=!(ok&&n.length>0);
-}
-
-function submitEmail(){
-  userName=document.getElementById('user-name').value.trim()||'你';
+function startQuiz(){
   goTo('s-quiz');showQ();
 }
 
@@ -207,7 +182,7 @@ function showResult(){
   setTimeout(()=>{
     const t=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
     const r=R[t];
-    document.getElementById('r-greeting').textContent=userName+'，這是你的測驗結果 👇';
+    document.getElementById('r-greeting').textContent='這是你的測驗結果 👇';
     document.getElementById('r-tag').textContent=r.tag;
     document.getElementById('r-tag').className='r-tag '+r.cls;
     document.getElementById('r-title').textContent=r.title;
@@ -218,10 +193,7 @@ function showResult(){
 }
 
 function restart(){
-  cur=0;scores={A:0,B:0,C:0};sel=null;userName='';
-  document.getElementById('user-name').value='';
-  document.getElementById('user-email').value='';
-  document.getElementById('submit-btn').disabled=true;
+  cur=0;scores={A:0,B:0,C:0};sel=null;
   goTo('s-intro');
 }
 </script>

@@ -464,12 +464,7 @@
 
       <div class="cmc-subscribe cmc-noprint">
         <p>想收到更多職涯相關訊息，訂閱《芙蘿拉的來信》，每週一封。</p>
-        <div class="cmc-subscribe-row" id="cmc-sub-form">
-          <input type="text" id="cmc-email" placeholder="輸入你的Email">
-          <button onclick="cmcSubscribe()">訂閱電子報</button>
-        </div>
-        <div id="cmc-sub-thanks" class="cmc-thanks cmc-hidden">謝謝你，我們電子報見。</div>
-        <div class="cmc-note">（打樣版本，正式上線後會串接Kit訂閱表單）</div>
+        <p><a href="https://newsletter.theworldspace111.com" target="_blank" rel="noopener">訂閱《芙蘿拉的來信》</a></p>
       </div>
 
       <div class="cmc-nav cmc-noprint" style="margin-top:20px;">
@@ -595,12 +590,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.cmcSubscribe = function () {
-      var email = val('cmc-email');
-      if (!email) return;
-      $('cmc-sub-form').classList.add('cmc-hidden');
-      $('cmc-sub-thanks').classList.remove('cmc-hidden');
-    };
   })();
 </script>
 
